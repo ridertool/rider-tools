@@ -22,3 +22,25 @@
 
 확인: node --test stations.test.mjs
 API 명세: https://www.opinet.co.kr/user/custapi/openApiInfoDtl.do?apiId=3
+
+## 꿈해몽 (/dream/) — 무료 사전 풀이 + 유료 AI 정밀 풀이
+
+- 무료: `dream/data.js` 사전으로 폰 안에서 풀이 (서버·비용 없음, 광고 수익)
+- 유료: 무료 결과 아래 "AI 정밀 꿈풀이" 카드 → 토스페이먼츠 결제 → `api/dream.mjs`(Vercel)가 결제 승인 확인 후 Claude로 풀이
+  - 결제한 꿈 내용만 풀이 (주문번호에 꿈 내용 지문을 넣어 결제 재사용 방지)
+  - 풀이 생성 실패 시 자동 결제 취소, 같은 결제로 24시간 안 새로고침·재시도 가능
+  - 결과는 이용자 폰(localStorage)에만 저장
+
+### 유료 풀이 켜는 법
+
+1. 토스페이먼츠 가입 → 개발자센터에서 **API 개별 연동 키**(클라이언트 키 `…_ck_…` / 시크릿 키 `…_sk_…`) 확인. 처음엔 테스트 키로 시험 (돈이 실제로 빠지지 않음).
+2. Anthropic Console(console.anthropic.com)에서 API 키 발급, 결제 수단 등록.
+3. Vercel 프로젝트(rider-tools-api) → Settings → Environment Variables에 추가 후 재배포:
+   - `ANTHROPIC_API_KEY` = Anthropic 키
+   - `TOSS_SECRET_KEY` = 토스 시크릿 키
+   - `DREAM_PRICE` = 가격(원, 선택 · 기본 2900)
+4. `site-config.js`의 `dream.tossClientKey`에 토스 **클라이언트 키**만 입력 (시크릿 키는 절대 넣지 않기).
+5. 실제 돈을 받으려면 토스페이먼츠 전자결제 계약(사업자등록·통신판매업 신고 필요) 후 라이브 키로 교체.
+
+두 키 중 하나라도 비어 있으면 결제 카드는 나오지 않고 무료 풀이만 동작합니다.
+확인: `node --test dream.test.mjs`

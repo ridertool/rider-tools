@@ -115,6 +115,36 @@ details p{margin:0;padding:0 14px 14px;word-break:keep-all}
 .faq p{margin:0;word-break:keep-all}
 
 .adband{margin:22px 0}
+.pro{margin-top:22px;background:radial-gradient(120% 100% at 100% 0%,var(--night2),var(--night) 65%);color:#eef0ff;border:2px solid var(--ink);border-radius:20px;padding:20px 18px;box-shadow:5px 5px 0 var(--yellow)}
+.pro h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.25;margin:0 0 6px;word-break:keep-all}
+.pro h2 em{font-style:normal;color:var(--moon)}
+.pro > p{margin:0 0 12px;color:#c9cdf0;font-weight:600;word-break:keep-all}
+.pro ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.pro li::before{content:"✦ ";color:var(--moon)}
+.pro .lbl{display:block;font-size:13px;font-weight:800;color:#c9cdf0;margin:12px 0 6px}
+.pro .feel{display:flex;flex-wrap:wrap;gap:6px}
+.pro .feel .chip{color:#eef0ff;border-color:#8b90c9}
+.pro .feel .chip[aria-pressed="true"]{background:var(--moon);color:var(--ink);border-color:var(--moon)}
+.pro input{width:100%;font:inherit;font-size:16px;border:1.5px solid #8b90c9;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;padding:10px 12px}
+.pro input::placeholder{color:#9ea3d6}
+.pay{appearance:none;font:inherit;cursor:pointer;width:100%;min-height:58px;margin-top:16px;border:2px solid var(--ink);border-radius:14px;background:var(--moon);color:var(--ink);font-weight:800;font-size:19px}
+.pay:disabled{opacity:.6}
+.pro small{display:block;margin-top:8px;color:#9ea3d6;font-size:12px;word-break:keep-all}
+.ai{margin-top:24px}
+.ai .verdict h2{font-size:clamp(26px,7vw,36px)}
+.ai .badge{display:inline-block;font-size:12px;font-weight:800;color:var(--ink);background:var(--moon);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ai .para{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin-top:12px}
+.ai .para h3{margin:0 0 6px;font-size:16px}
+.ai .para p{margin:0;word-break:keep-all}
+.ai .fort{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ai .fort div{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.ai .fort b{display:block;font-size:14px;margin-bottom:2px}
+.ai .fort p{margin:0;font-size:15px;word-break:keep-all}
+@media(max-width:420px){.ai .fort{grid-template-columns:1fr}}
+.loading{text-align:center;padding:40px 16px;background:var(--card);border:2px solid var(--ink);border-radius:20px;margin-top:24px}
+.loading .moon{font-size:44px;display:inline-block;animation:spin 2.4s linear infinite}
+.loading p{margin:8px 0 0;font-weight:700;word-break:keep-all}
+@keyframes spin{to{transform:rotate(360deg)}}
 footer{margin:40px 0 0;padding:22px 0 30px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted)}
 footer a{margin-right:12px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -138,7 +168,7 @@ footer a{margin-right:12px}
     <textarea id="q" maxlength="600" placeholder="예) 커다란 돼지가 집 안으로 들어오더니 내 품에 안겼어요. 마당에는 맑은 물이 넘쳐흘렀고요."></textarea>
     <div class="ex" id="ex"><span>자주 꾸는 꿈</span></div>
     <button class="go" type="submit">🌙 꿈 풀이 보기</button>
-    <p class="hint">적은 내용은 서버로 보내지 않고 이 폰 안에서만 풀어요.</p>
+    <p class="hint">무료 풀이는 적은 내용을 서버로 보내지 않고 이 폰 안에서만 풀어요.</p>
   </form>
 
   <div class="adband"><div class="ad-slot" data-size="banner"></div></div>
@@ -171,6 +201,7 @@ footer a{margin-right:12px}
 </main>
 
 <script src="data.js"></script>
+<script src="../site-config.js"></script>
 <script>
 (function(){
   var DB = window.DREAM_DB, $ = function(s){return document.querySelector(s)};
@@ -232,13 +263,15 @@ footer a{margin-right:12px}
       +'<div class="box full"><h3>오늘의 행운 숫자 <small style="font-weight:600">(재미로만!)</small></h3><div class="balls">'+nums.map(function(n){return'<span>'+n+'</span>'}).join('')+'</div></div>'
       +'</div>'
       +'<div class="acts"><button class="btn dark" type="button" id="share">친구에게 공유</button><button class="btn" type="button" id="again">다른 꿈 풀기</button></div>'
-      +'<p class="note">전해 내려오는 해몽을 정리한 풀이예요. 재미로 봐 주시고, 무서운 꿈이 계속되면 충분히 쉬어 주세요.</p>';
+      +'<p class="note">전해 내려오는 해몽을 정리한 풀이예요. 재미로 봐 주시고, 무서운 꿈이 계속되면 충분히 쉬어 주세요.</p>'
+      +(PRO.price?proCard():'');
     var res=$('#res');res.innerHTML=h;res.hidden=false;
     requestAnimationFrame(function(){requestAnimationFrame(function(){var m=res.querySelector('.meter i');if(m)m.style.left=pos+'%'})});
     if(!fromUrl)res.scrollIntoView({behavior:'smooth',block:'start'});
     try{history.replaceState(null,'','?q='+encodeURIComponent(text.slice(0,200)))}catch(e){}
     if(window.gtag)gtag('event','dream_read',{dream_kind:kind,dream_hits:found.length});
 
+    if(PRO.price)bindPro(text);
     $('#again').onclick=function(){$('#q').value='';res.hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){$('#q').focus()},300)};
     $('#share').onclick=function(){
       var url=location.origin+location.pathname+'?q='+encodeURIComponent(text.slice(0,200));
@@ -252,6 +285,88 @@ footer a{margin-right:12px}
   $('#f').addEventListener('submit',function(e){e.preventDefault();read()});
   $('#q').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();read()}});
 
+  // ── 유료 AI 정밀 풀이 ──
+  var CFG=(window.SITE_CONFIG||{}).dream||{}, PRO={price:0}, FEEL=['무서웠어요','불안했어요','슬펐어요','기뻤어요','평온했어요','신기했어요','답답했어요','설렜어요'];
+  var won=function(n){return n.toLocaleString('ko-KR')+'원'};
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  function proCard(){
+    return '<section class="pro" aria-labelledby="proh"><h2 id="proh">🔮 내 꿈만을 위한<br><em>AI 정밀 꿈풀이</em></h2>'
+      +'<p>사전 풀이는 단어만 봐요. 정밀 풀이는 꿈 전체 이야기와 그때의 감정, 요즘 고민까지 읽고 풀어드려요.</p>'
+      +'<ul><li>전통 해몽 + 심리 풀이 상세 분석</li><li>재물운 · 연애운 · 직장운 · 건강운</li><li>일주일 행동 조언과 조심할 점</li><li>행운의 숫자 · 색 · 방향 · 물건</li></ul>'
+      +'<span class="lbl">꿈에서 어떤 기분이었나요? (선택)</span><div class="feel" id="feel">'+FEEL.map(function(f){return'<button type="button" class="chip" aria-pressed="false">'+f+'</button>'}).join('')+'</div>'
+      +'<label class="lbl" for="worry">요즘 고민이 있다면 (선택)</label><input id="worry" maxlength="200" placeholder="예) 이직을 할까 고민 중이에요">'
+      +'<button type="button" class="pay" id="pay">'+won(PRO.price)+' 결제하고 정밀 풀이 받기</button>'
+      +'<small>결제 후 30초쯤 걸려요. 풀이를 만들지 못하면 자동으로 결제가 취소돼요. 결과는 이 폰에 저장돼 다시 볼 수 있어요.</small></section>';
+  }
+  function bindPro(text){
+    var feel='';
+    [].forEach.call(document.querySelectorAll('#feel .chip'),function(b,_,all){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';[].forEach.call(document.querySelectorAll('#feel .chip'),function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);feel=on?b.textContent:''}});
+    $('#pay').onclick=function(){
+      var btn=this;btn.disabled=true;btn.textContent='결제창 여는 중…';
+      fp(text).then(function(h){
+        var orderId='dream_'+h+'_'+Math.random().toString(36).slice(2,12).replace(/[^a-z0-9]/g,'x');
+        store.set('dream_pending',{orderId:orderId,text:text,feeling:feel,worry:($('#worry').value||'').trim()});
+        if(window.gtag)gtag('event','dream_pay_click',{value:PRO.price,currency:'KRW'});
+        return loadToss().then(function(){
+          var back=location.origin+location.pathname;
+          return TossPayments(CFG.tossClientKey).payment({customerKey:TossPayments.ANONYMOUS}).requestPayment({
+            method:'CARD',amount:{currency:'KRW',value:PRO.price},orderId:orderId,orderName:'AI 정밀 꿈풀이',
+            successUrl:back+'?pay=ok',failUrl:back+'?pay=fail'});
+        });
+      }).catch(function(e){if(e&&e.code!=='USER_CANCEL')toast('결제창을 열지 못했어요');}).then(function(){btn.disabled=false;btn.textContent=won(PRO.price)+' 결제하고 정밀 풀이 받기'});
+    };
+  }
+  // 서버와 같은 방식(sha256 앞 16자리)으로 꿈 내용 지문 만들기
+  function fp(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text.trim())).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,16)})}
+  function loadToss(){return window.TossPayments?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+
+  function renderAI(r,text){
+    var V={'대길몽':'g','길몽':'g','평몽':'n','주의몽':'b'}[r.verdict]||'n', F=r.fortunes||{}, L=r.lucky||{};
+    var h='<div class="ai"><div class="verdict '+V+'"><span class="badge">🔮 AI 정밀 꿈풀이</span><br><span class="tag">'+esc(r.verdict)+' · '+r.score+'점</span>'
+      +'<h2>'+esc(r.title)+'</h2><p>'+esc(r.summary)+'</p>'
+      +'<div class="meter" aria-hidden="true"><i style="left:'+Math.max(4,Math.min(96,r.score))+'%"></i></div><div class="meter-l"><span>조심</span><span>보통</span><span>길몽</span></div></div>';
+    if(text)h+='<div class="para"><h3>내가 꾼 꿈</h3><p>'+esc(text)+'</p></div>';
+    h+='<h2 class="sec">꿈속 상징</h2><ul class="syms">'+(r.symbols||[]).map(function(s){return'<li class="sym"><header><b>'+esc(s.name)+'</b></header><p>'+esc(s.meaning)+'</p></li>'}).join('')+'</ul>'
+      +'<div class="para"><h3>📜 전통 해몽으로 보면</h3><p>'+esc(r.traditional)+'</p></div>'
+      +'<div class="para"><h3>💭 요즘 내 마음으로 보면</h3><p>'+esc(r.psychology)+'</p></div>'
+      +'<h2 class="sec">분야별 운세</h2><div class="fort"><div><b>💰 재물운</b><p>'+esc(F.money)+'</p></div><div><b>💕 연애·대인운</b><p>'+esc(F.love)+'</p></div><div><b>💼 일·직장운</b><p>'+esc(F.work)+'</p></div><div><b>🍀 건강운</b><p>'+esc(F.health)+'</p></div></div>'
+      +'<div class="para"><h3>✅ 이번 주에 해 보세요</h3><p>'+esc(r.advice)+'</p></div>'
+      +'<div class="para"><h3>⚠️ 조심할 점</h3><p>'+esc(r.caution)+'</p></div>'
+      +'<div class="luck"><div class="box full"><h3>행운의 숫자 <small style="font-weight:600">(재미로만!)</small></h3><div class="balls">'+(L.numbers||[]).map(function(n){return'<span>'+n+'</span>'}).join('')+'</div></div>'
+      +'<div class="box"><h3>행운의 색</h3><p>'+esc(L.color)+'</p></div><div class="box"><h3>행운의 방향</h3><p>'+esc(L.direction)+'</p></div><div class="box full"><h3>행운의 물건</h3><p>'+esc(L.item)+'</p></div></div>'
+      +'<div class="acts"><button class="btn dark" type="button" id="again2">다른 꿈 풀기</button><button class="btn" type="button" id="cap">결과 저장 안내</button></div>'
+      +'<p class="note">AI가 전통 해몽과 심리학을 바탕으로 만든 풀이예요. 재미와 참고로 봐 주시고, 건강·돈 문제는 전문가와 상의하세요.</p></div>';
+    var res=$('#res');res.innerHTML=h;res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'start'});
+    $('#again2').onclick=function(){location.href=location.pathname};
+    $('#cap').onclick=function(){toast('이 폰에 자동 저장됐어요. 화면을 캡처해 두셔도 좋아요')};
+  }
+
+  function afterPay(){
+    var u=new URLSearchParams(location.search), st=u.get('pay');
+    if(st==='fail'){history.replaceState(null,'',location.pathname);var c=u.get('code');if(c&&c!=='PAY_PROCESS_CANCELED'&&c!=='USER_CANCEL')toast('결제가 완료되지 않았어요');return true}
+    var saved=u.get('paid')&&store.get('dream_paid_'+u.get('paid'));
+    if(saved){$('#q').value=saved.text||'';renderAI(saved.reading,saved.text);return true}
+    if(st!=='ok')return false;
+    var p=store.get('dream_pending')||{}, orderId=u.get('orderId');
+    if(!orderId||p.orderId!==orderId){history.replaceState(null,'',location.pathname);toast('결제 정보를 찾지 못했어요. 문의해 주세요');return true}
+    $('#q').value=p.text;
+    var res=$('#res');res.hidden=false;res.innerHTML='<div class="loading" role="status"><span class="moon">🌙</span><p>꿈을 한 장면씩 읽고 있어요…<br><small style="color:var(--muted)">30초 정도 걸려요. 화면을 닫지 말아 주세요.</small></p></div>';
+    res.scrollIntoView({block:'start'});
+    var body={text:p.text,feeling:p.feeling,worry:p.worry,paymentKey:u.get('paymentKey'),orderId:orderId,amount:Number(u.get('amount'))};
+    (function go(tries){
+      fetch(CFG.apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(x){
+          if(x.ok&&x.j.reading){store.set('dream_paid_'+orderId,{text:p.text,reading:x.j.reading,at:Date.now()});try{localStorage.removeItem('dream_pending')}catch(e){}
+            history.replaceState(null,'',location.pathname+'?paid='+orderId);if(window.gtag)gtag('event','purchase',{value:body.amount,currency:'KRW',transaction_id:orderId});renderAI(x.j.reading,p.text);return}
+          var m=x.j.refunded?'풀이를 만들지 못해 결제를 취소했어요. 잠시 뒤 다시 시도해 주세요.':x.j.code==='REFUSED'?'이 꿈은 풀이하기 어려워요. 결제는 취소돼요.':'결제가 확인되지 않았어요. ('+(x.j.message||x.j.code||'오류')+')';
+          res.innerHTML='<div class="loading"><p>'+esc(m)+'</p></div>';history.replaceState(null,'',location.pathname);
+        })
+        .catch(function(){if(tries<2)return setTimeout(function(){go(tries+1)},2000);res.innerHTML='<div class="loading"><p>연결이 끊겼어요. 이 화면을 새로고침하면 다시 시도해요 (결제는 한 번만 돼요).</p></div>'});
+    })(0);
+    return true;
+  }
+
   // 사전
   var cats=['전체'];DB.forEach(function(e){if(cats.indexOf(e[0])<0)cats.push(e[0])});
   function list(cat){
@@ -263,11 +378,16 @@ footer a{margin-right:12px}
   list('전체');
 
   // 공유 링크로 들어온 경우
+  var handled=afterPay();
   var q=new URLSearchParams(location.search).get('q');
-  if(q){$('#q').value=q.slice(0,600);read(true)}
+  if(!handled&&q){$('#q').value=q.slice(0,600);read(true)}
+  // 결제 설정이 되어 있을 때만 정밀 풀이 카드 노출
+  if(CFG.apiUrl&&CFG.tossClientKey&&window.fetch&&window.crypto&&crypto.subtle){
+    fetch(CFG.apiUrl).then(function(r){return r.json()}).then(function(j){if(j.enabled&&j.price>0){PRO.price=j.price;
+      if(!$('#res').hidden&&$('#share')&&!$('.pro')){var t=$('#q').value.trim();$('.note').insertAdjacentHTML('afterend',proCard());bindPro(t)}}}).catch(function(){});
+  }
 })();
 </script>
-<script src="../site-config.js"></script>
 <script src="../nav.js" defer></script>
 <script src="../ads.js"></script>
 </body>

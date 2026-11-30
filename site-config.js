@@ -2,6 +2,10 @@
 // 비어 있는 항목은 광고 자리를 숨깁니다.
 window.SITE_CONFIG = {
   fuelApiUrl: 'https://rider-tools-api.vercel.app/api/stations',
+
+  // 유료 AI 꿈풀이 — tossClientKey에 토스페이먼츠 '클라이언트 키'(test_ck_… 또는 live_ck_…)를 넣으면 결제 버튼이 생김
+  // 시크릿 키(…_sk_…)는 절대 여기 넣지 말고 Vercel 환경 변수 TOSS_SECRET_KEY에만 넣으세요.
+  dream: { apiUrl: 'https://rider-tools-api.vercel.app/api/dream', tossClientKey: '' },
   siteName: '라이더 도구함',
   contactEmail: 'photopmh@naver.com',            // 개인정보처리방침·문의에 표시할 이메일
 
