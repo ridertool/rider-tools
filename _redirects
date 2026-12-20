@@ -1,0 +1,3 @@
+# 옛 Netlify 주소로 들어오면 새 주소(riderstool.com)로 보냄 — riderstool.com 은 GitHub Pages 라 이 파일을 쓰지 않음
+https://ridertool.netlify.app/* https://riderstool.com/:splat 301!
+https://main--ridertool.netlify.app/* https://riderstool.com/:splat 301!
